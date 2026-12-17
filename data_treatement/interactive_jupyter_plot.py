@@ -70,6 +70,6 @@ def slice_load_cell_data(selected_points, data):
         in_range = (data["Time"] >= x_start) & (data["Time"] <= x_end)
         rows.append(data.loc[in_range].mean(numeric_only=True))
 
-        print(f"Pair {i // 2}: Time in [{x_start:.1f}, {x_end:.1f}] ({in_range.sum()} samples)")
+        # print(f"Pair {i // 2}: Time in [{x_start:.1f}, {x_end:.1f}] ({in_range.sum()} samples)")
 
     return pd.DataFrame(rows, columns=data.columns).reset_index(drop=True)

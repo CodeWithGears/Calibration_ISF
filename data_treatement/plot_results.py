@@ -1,7 +1,7 @@
 import matplotlib.pyplot as plt
 import numpy as np
 
-def plot_force_deplacement(deplacement, force_cellule_en_s):
+def plot_force_deplacement(deplacement, force_cellule_en_s, config):
     fig, axs = plt.subplots(2, 1, figsize=(8, 8))
     axs[0].plot(deplacement, force_cellule_en_s)
 
@@ -41,11 +41,13 @@ def plot_force_deplacement(deplacement, force_cellule_en_s):
     axs[0].set_ylabel("Force (N)")
     axs[0].legend(loc="upper left")
 
-    axs[0].set_title("Lecture de force de la cellule \n en S comparée au déplacement")
+    axs[0].set_title(f"Lecture de force de la cellule \n en S comparée au déplacement\n(CONFIG : {config})")
 
     return fig, axs
 
-def plot_load_cell_regression(sliced_data, channels):
+def plot_load_cell_regression(sliced_data, 
+                              channels,
+                              title):
     fig, axs = plt.subplots(1, 1, figsize=(8, 4))
 
     for col, name, color in channels:
@@ -63,8 +65,19 @@ def plot_load_cell_regression(sliced_data, channels):
         # Plot the linear fit line for each measurement
         axs.plot(sliced_data["V008"], coeff[0] * sliced_data["V008"] + coeff[1], color=color, linestyle='--')
 
-    axs.set_xlabel("Force cellule en S")
-    axs.set_ylabel("Mesure de la cellule de charge")
+    axs.set_xlabel("Force cellule en S [N]")
+    axs.set_ylabel("Mesure des signaux de la cellule de charge [unités contrôleur]")
     axs.legend()
 
+    axs.set_title(title)
+
     return fig, axs
+
+def plot_load_cell_correlation_plots(sliced_data, config):
+    (fig1, axs1) = plot_load_cell_regression(sliced_data, 
+                                             [("MO2_AI_03", "X_pos", "lightblue"), ("MO2_AI_04", "Y_pos", "green"), ("MO2_AI_05", "Z_pos", "red")],
+                                             f"Régression entre les signaux de force de la cellule en S\n et les signaux de la cellule de charge (FRONT)\n(CONFIG : {config})")
+    (fig2, axs2) = plot_load_cell_regression(sliced_data, 
+                                             [("MO2_AI_06", "X_pos", "#0AACAC"), ("MO2_AI_07", "Y_pos", "#860AAC"), ("MO2_AI_08", "Z_pos", "#69C407")],
+                                             f"Régression entre les signaux de force de la cellule en S\n et les signaux de la cellule de charge (BACK)\n(CONFIG : {config})")
+    plt.show()
